@@ -23,7 +23,7 @@ Oyun motorlarının derinliklerine inip tersine mühendislik yapmayı, oyun meka
 - Wolfteam ve Point Blank gibi MMOFPS oyunlarında kendi private server emülatörlerimi geliştiriyorum.
 - Friday the 13th üzerinde kendi oyun projemi geliştiriyorum.
 - FiveM platformunda Next CnR (Cops and Robbers) sunucusu için kendi sıfırdan kurduğum altyapım üzerinden sistemleri kodluyorum - **%75 (Beta)**.
-
+- FiveM platformunda Pripyat-Survival:V (DayZ-Apocalypse) konsept üzerine kurulmuş sunucuyu kendim sıfırdan kurduğum altyapım üzerinden sistemleri kodluyorum - **%15 (In Work..)**.
 ---
 
 ### # Proje: Mirror's Edge Multiplayer (MEM) `[%45 Tamamlandı]`
@@ -42,6 +42,7 @@ Tek oyunculu Mirror's Edge için sıfırdan geliştirilen Multiplayer Modu. Oyun
 | :--- | :--- | :--- |
 | **Multiplayer Mod** | **Mirror's Edge MP** | Singleplayer oyunu multiplayer oynanabilir hale getirme projesi (%45). |
 | **Private Server** | **Wolfteam** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
+| **Private Server** | **S2 Son Silah namı değer S2District 187: Sin Streets** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
 | **Private Server** | **Point Blank** | Ağ protokolü çözümleme, packet handling ve sunucu emülatörü projesi. |
 | **Game Dev** | **Friday the 13th (F13th)** | F13th altyapısını temel alarak kendi özel oyun projemi geliştirme süreci. |
 
@@ -92,3 +93,6 @@ Tek oyunculu Mirror's Edge için sıfırdan geliştirilen Multiplayer Modu. Oyun
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,12,24&height=100&section=footer" width="100%"/>
 </div>
+
+
+** Bizde bu yollardan geçtik, ama tutunacak bir dalımız yoktu 😁 hala da öyle ve tek başıma uğraşıyorum.. Bu repoyu gören sana sesleniyorum umarım bunu okuduğun için istediğin bir bölümü kazanırsın :).
