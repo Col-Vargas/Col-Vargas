@@ -41,10 +41,10 @@ Tek oyunculu Mirror's Edge için sıfırdan geliştirilen Multiplayer Modu. Oyun
 | Kategori | Oyun / Proje | Açıklama |
 | :--- | :--- | :--- |
 | **Multiplayer Mod** | **Mirror's Edge MP** | Singleplayer oyunu multiplayer oynanabilir hale getirme projesi (%45). |
+| **Multiplayer Mod** | **Dying Light - Multiplayer** | Singleplayer oyunu multiplayer oynanabilir hale getirme projesi (%12). |
 | **Private Server** | **Wolfteam** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
 | **Private Server** | **S2 Son Silah namı değer S2District 187: Sin Streets** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
 | **Private Server** | **Point Blank** | Ağ protokolü çözümleme, packet handling ve sunucu emülatörü projesi. |
-| **Game Dev** | **Friday the 13th (F13th)** | F13th altyapısını temel alarak kendi özel oyun projemi geliştirme süreci. |
 
 ---
 
