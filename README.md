@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img alt="VARGAS — Game Systems Developer &amp; Reverse Engineer · Multiplayer Architecture" src="./profile/cards/header-dark.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg"><img alt="About — git log --graph" src="./profile/cards/about-dark.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg"><img alt="Hakkımda — git log --graph" src="./profile/cards/about-dark.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg"><img alt="Tech stack &amp; tools" src="./profile/cards/stack-dark.svg" width="100%"></picture>
 
@@ -13,16 +13,30 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img alt="Contribution graph &amp; streak stats" src="./profile/cards/streak-dark.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-header-light.svg"><img alt="Featured projects" src="./profile/cards/projects-header-dark.svg" width="100%"></picture>
+<a href="https://github.com/Col-Vargas/mmultiplayer"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/mem-project-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/mem-project-light.svg"><img alt="Mirror&#39;s Edge Multiplayer (MEM) (%45 Tamamlandı)" src="./profile/cards/mem-project-dark.svg" width="100%"></picture></a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/expertise-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/expertise-light.svg"><img alt="Uzmanlık &amp; Geliştirme Alanları — Multiplayer Mods, FiveM &amp; Private Servers" src="./profile/cards/expertise-dark.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repos-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repos-header-light.svg"><img alt="Repolar — open.mp, SA-MP &amp; modding projects" src="./profile/cards/repos-header-dark.svg" width="100%"></picture>
 
 <p align="center">
-  <a href="https://github.com/Col-Vargas/mmultiplayer"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-0-light.svg"><img alt="mmultiplayer — Mirror&#39;s Edge Multiplayer Mod (%45): Dedicated Server, JS/Lua Script Engine &amp; Launcher." src="./profile/cards/project-0-dark.svg" width="49%"></picture></a>
-  <a href="https://github.com/Col-Vargas/CoopAndreas"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg"><img alt="CoopAndreas — Cooperative multiplayer mod for GTA:SA in active development." src="./profile/cards/project-1-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/Col-Vargas/omp-cef"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-0-light.svg"><img alt="omp-cef — CEF Plugin for open.mp and SA-MP." src="./profile/cards/repo-0-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/Col-Vargas/Another-SAMP-CEF"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-1-light.svg"><img alt="Another-SAMP-CEF — Recreating SAMP CEF in C++ For 0.3-DL." src="./profile/cards/repo-1-dark.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Col-Vargas/sf-cnr"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg"><img alt="sf-cnr — San Fierro Cops And Robbers Gamemode for SA-MP (+ Call Of Duty bonus)." src="./profile/cards/project-2-dark.svg" width="49%"></picture></a>
-  <a href="https://github.com/Col-Vargas/GTA-VI-Workstation"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg"><img alt="GTA-VI-Workstation — Game systems, tooling and reverse engineering workstation in Rust." src="./profile/cards/project-3-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/Col-Vargas/CoopAndreas"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-2-light.svg"><img alt="CoopAndreas — Cooperative multiplayer mod for GTA:SA (in active development)." src="./profile/cards/repo-2-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/Col-Vargas/omp-launcher"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-3-light.svg"><img alt="omp-launcher — open.mp launcher (currently compatible with samp client)." src="./profile/cards/repo-3-dark.svg" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Col-Vargas/sf-cnr"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-4-light.svg"><img alt="sf-cnr — San Fierro Cops And Robbers Gamemode for SA-MP (+ Call Of Duty bonus)." src="./profile/cards/repo-4-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/Col-Vargas/web"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-5-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-5-light.svg"><img alt="web — The open.mp web services monorepo. Homepage, docs, server index &amp; more!" src="./profile/cards/repo-5-dark.svg" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Col-Vargas/GTA-VI-Workstation"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-6-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-6-light.svg"><img alt="GTA-VI-Workstation — Game systems, tooling and reverse engineering workstation in Rust." src="./profile/cards/repo-6-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/Col-Vargas/SA-MP-Mobile-Revival-Releases"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/repo-7-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/repo-7-light.svg"><img alt="SA-MP-Mobile-Revival — Official APK downloads and launcher updates for SA:MP Mobile (Revival)." src="./profile/cards/repo-7-dark.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">
@@ -32,55 +46,6 @@
   <a href="https://gta-tr.net"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg"><img alt="Website: gta-tr.net" src="./profile/cards/link-3-dark.svg" width="23%"></picture></a>
 </p>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/quote-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/quote-light.svg"><img alt="Bizde bu yollardan geçtik, ama tutunacak bir dalımız yoktu — hala da öyle ve tek başıma uğraşıyorum.. Bu repoyu gören sana sesleniyorum: umarım bunu okuduğun için istediğin bir bölümü kazanırsın :)" src="./profile/cards/quote-dark.svg" width="100%"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg"><img alt="git push origin main — Everything up-to-date" src="./profile/cards/footer-dark.svg" width="100%"></picture>
-
----
-
-### # Hakkımda
-
-Oyun motorlarının derinliklerine inip tersine mühendislik yapmayı, oyun mekaniklerini modlamayı ve kendi sistemlerimi inşa etmeyi seviyorum.
-
-- Altyapısı elveren singleplayer oyunlarda sıfırdan veya geliştirilip bırakılmış multiplayer ağ ve senkronizasyonların mimarisini tekrardan temellerini atıyorum.
-- Wolfteam ve Point Blank gibi MMOFPS oyunlarında kendi private server emülatörlerimi geliştiriyorum.
-- Friday the 13th üzerinde kendi oyun projemi geliştiriyorum.
-- FiveM platformunda Next CnR (Cops and Robbers) sunucusu için kendi sıfırdan kurduğum altyapım üzerinden sistemleri kodluyorum - **%75 (Beta)**.
-- FiveM platformunda Pripyat-Survival:V (DayZ-Apocalypse) konsept üzerine kurulmuş sunucuyu kendim sıfırdan kurduğum altyapım üzerinden sistemleri kodluyorum - **%15 (In Work..)**.
-
----
-
-### # Proje: Mirror's Edge Multiplayer (MEM) `[%45 Tamamlandı]`
-
-Tek oyunculu Mirror's Edge için sıfırdan geliştirilen Multiplayer Modu. Oyuncuları aynı haritada buluşturan, kendi dedicated sunucu altyapısı ve senkronizasyon protokolü üzerine inşa ettiğim multiplayer projesi.
-
-- **Dedicated Server:** `[OK]`
-- **Script Engine (JS/Lua):** `[OK]`
-- **Launcher & Entegrasyon:** `[OK]`
-
----
-
-### # Uzmanlık & Geliştirme Alanları
-
-| Kategori | Oyun / Proje | Açıklama |
-| :--- | :--- | :--- |
-| **Multiplayer Mod** | **Mirror's Edge MP** | Singleplayer oyunu multiplayer oynanabilir hale getirme projesi (%45). |
-| **Multiplayer Mod** | **Dying Light - Multiplayer** | Singleplayer oyunu multiplayer oynanabilir hale getirme projesi (%12). |
-| **Private Server** | **Wolfteam** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
-| **Private Server** | **S2 Son Silah namı değer S2District 187: Sin Streets** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
-| **Private Server** | **Point Blank** | Ağ protokolü çözümleme, packet handling ve sunucu emülatörü projesi. |
-
----
-
-### # Repolar
-
-| Repository | Açıklama | Stack |
-| :--- | :--- | :--- |
-| 🚀 **[omp-cef](https://github.com/Col-Vargas/omp-cef)** | CEF Plugin for open.mp and SA-MP | `C++` `CEF` |
-| 🎮 **[Another-SAMP-CEF](https://github.com/Col-Vargas/Another-SAMP-CEF)** | Recreating SAMP CEF in C++ For 0.3-DL | `C++` |
-| 🕹️ **[CoopAndreas](https://github.com/Col-Vargas/CoopAndreas)** | Cooperative multiplayer mod for GTA:SA (in active development) | `C++` |
-| 🎯 **[omp-launcher](https://github.com/Col-Vargas/omp-launcher)** | open.mp launcher (currently compatible with samp client) | `TypeScript` `C++` |
-| 🚔 **[sf-cnr](https://github.com/Col-Vargas/sf-cnr)** | San Fierro Cops And Robbers Gamemode for SA-MP (includes Call Of Duty For SA-MP as a bonus gamemode) | `Pawn` |
-| 🌐 **[web](https://github.com/Col-Vargas/web)** | The open.mp web services monorepo. Homepage, documentation, server index, and more! All in one place. | `TypeScript` |
-
----
-
-** Bizde bu yollardan geçtik, ama tutunacak bir dalımız yoktu 😁 hala da öyle ve tek başıma uğraşıyorum.. Bu repoyu gören sana sesleniyorum umarım bunu okuduğun için istediğin bir bölümü kazanırsın :).

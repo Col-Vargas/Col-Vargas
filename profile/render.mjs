@@ -14,26 +14,13 @@ const cardsDir = path.join(__dirname, 'cards');
 
 const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
 
-// Load JetBrains Mono fonts for subsetting
-const fontRegularPath = path.join(
-  rootDir,
-  'node_modules',
-  '@fontsource',
-  'jetbrains-mono',
-  'files',
-  'jetbrains-mono-latin-400-normal.woff2'
-);
-const fontBoldPath = path.join(
-  rootDir,
-  'node_modules',
-  '@fontsource',
-  'jetbrains-mono',
-  'files',
-  'jetbrains-mono-latin-700-normal.woff2'
-);
-const [fontRegularBuf, fontBoldBuf] = await Promise.all([
-  fs.readFile(fontRegularPath),
-  fs.readFile(fontBoldPath)
+// Load JetBrains Mono fonts (latin + latin-ext for full Turkish glyph support)
+const fontsDir = path.join(rootDir, 'node_modules', '@fontsource', 'jetbrains-mono', 'files');
+const [fontRegularBuf, fontBoldBuf, fontExtRegularBuf, fontExtBoldBuf] = await Promise.all([
+  fs.readFile(path.join(fontsDir, 'jetbrains-mono-latin-400-normal.woff2')),
+  fs.readFile(path.join(fontsDir, 'jetbrains-mono-latin-700-normal.woff2')),
+  fs.readFile(path.join(fontsDir, 'jetbrains-mono-latin-ext-400-normal.woff2')),
+  fs.readFile(path.join(fontsDir, 'jetbrains-mono-latin-ext-700-normal.woff2'))
 ]);
 
 // Load fetched GitHub data or fall back to clearly-labeled sample data
@@ -166,23 +153,48 @@ function buildSevenShades(squares) {
 
 async function embedFonts(textContent) {
   const uniqueChars = [...new Set((textContent + ' 0123456789').split(''))].join('');
+  const hasExtended = /[^\x00-\x7F]/.test(uniqueChars);
   const [subReg, subBold] = await Promise.all([
     subsetFont(fontRegularBuf, uniqueChars, { targetFormat: 'woff2' }),
     subsetFont(fontBoldBuf, uniqueChars, { targetFormat: 'woff2' })
   ]);
-  return `
+  let css = `
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
   src: url('data:font/woff2;base64,${subReg.toString('base64')}') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 700;
   src: url('data:font/woff2;base64,${subBold.toString('base64')}') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }`;
+  if (hasExtended) {
+    const [extReg, extBold] = await Promise.all([
+      subsetFont(fontExtRegularBuf, uniqueChars, { targetFormat: 'woff2' }),
+      subsetFont(fontExtBoldBuf, uniqueChars, { targetFormat: 'woff2' })
+    ]);
+    css += `
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('data:font/woff2;base64,${extReg.toString('base64')}') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url('data:font/woff2;base64,${extBold.toString('base64')}') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}`;
+  }
+  return css;
 }
 
 function wrapLines(text, maxChars, maxLines = 2) {
@@ -1142,8 +1154,323 @@ async function renderFooter(mode, theme) {
 }
 
 // ==========================================
+// 10. MEM PROJECT SHOWCASE CARD (1280 x 300)
+// ==========================================
+async function renderMemProject(mode, theme) {
+  const W = 1280;
+  const H = 300;
+  const mem = config.memProject;
+  const totalSquares = 40;
+  const filledSquares = Math.round((mem.progress / 100) * totalSquares);
+  const sq = 18;
+  const gap = 5;
+  const barX = 40;
+  const barY = 122;
+
+  const barRects = Array.from({ length: totalSquares }, (_, i) => {
+    const x = barX + i * (sq + gap);
+    if (i < filledSquares) {
+      const shadeIdx = 1 + Math.min(3, Math.floor((i / Math.max(1, filledSquares - 1)) * 3.5));
+      const delay = (0.2 + i * 0.06).toFixed(2);
+      return (
+        `<rect x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[0]}"/>` +
+        `<rect class="mem-sq" x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[shadeIdx]}" style="animation-delay:${delay}s"/>`
+      );
+    }
+    return `<rect x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[0]}" opacity="0.55"/>`;
+  }).join('');
+
+  let textPool = `featured project ${mem.title} ${mem.statusLabel} ${mem.description} [OK] `;
+  const modW = 382;
+  const modH = 92;
+  const modGap = 27;
+  const modY = 172;
+  const modulesMarkup = mem.modules.map((m, idx) => {
+    textPool += `${m.name} ${m.detail} ${m.status} `;
+    const x = 40 + idx * (modW + modGap);
+    const delay = (0.85 + idx * 0.25).toFixed(2);
+    return `
+      <g class="mem-mod" style="animation-delay:${delay}s">
+        <rect x="${x}" y="${modY}" width="${modW}" height="${modH}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.5"/>
+        <rect x="${x + 18}" y="${modY + 22}" width="10" height="10" rx="2.5" fill="${theme.squares[4]}"/>
+        <text x="${x + 38}" y="${modY + 32}" font-size="15" font-weight="700" fill="${theme.text}">${esc(m.name)}</text>
+        <text x="${x + 38}" y="${modY + 60}" font-size="12.5" fill="${theme.secondary}">${esc(m.detail)}</text>
+        <rect x="${x + modW - 68}" y="${modY + 18}" width="50" height="24" rx="6" fill="${theme.card}" stroke="${theme.squares[3]}" stroke-width="1.2"/>
+        <text x="${x + modW - 43}" y="${modY + 34}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${theme.squares[mode === 'dark' ? 4 : 3]}">[${esc(m.status)}]</text>
+      </g>
+    `;
+  });
+
+  const fontCss = await embedFonts(textPool);
+  const extraCss = `
+    .mem-sq { animation: memFill 12s ease-out infinite; }
+    .mem-mod { animation: memCard 12s ease-out infinite; }
+    @keyframes memFill {
+      0%, 3% { opacity: 0; }
+      12%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes memCard {
+      0%, 8% { opacity: 0; transform: translateY(8px); }
+      18%, 86% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(8px); }
+    }
+  `;
+
+  const body = `
+    <rect x="40" y="32" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
+    <text x="62" y="43" font-size="16" font-weight="700" fill="${theme.text}">${esc(mem.title)}</text>
+    <rect x="${W - 196}" y="24" width="156" height="26" rx="7" fill="${theme.squares[0]}" stroke="${theme.squares[3]}" stroke-width="1.2"/>
+    <text x="${W - 118}" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="${theme.squares[mode === 'dark' ? 4 : 3]}">${esc(mem.statusLabel)}</text>
+    <line x1="40" y1="62" x2="${W - 40}" y2="62" stroke="${theme.border}" stroke-width="1"/>
+
+    <text x="40" y="96" font-size="14" fill="${theme.secondary}">${esc(mem.description)}</text>
+    ${barRects}
+    <text x="${W - 40}" y="${barY + 14}" text-anchor="end" font-size="15" font-weight="700" fill="${theme.squares[mode === 'dark' ? 4 : 3]}">${mem.progress}%</text>
+
+    ${modulesMarkup.join('')}
+  `;
+
+  return cardWrapper(W, H, theme, fontCss, extraCss, body);
+}
+
+// ==========================================
+// 11. EXPERTISE & GAME SYSTEMS MATRIX (1280 x 470)
+// ==========================================
+async function renderExpertise(mode, theme) {
+  const W = 1280;
+  const rows = config.expertise;
+  const rowH = 60;
+  const startY = 104;
+  const H = startY + rows.length * rowH + 26;
+
+  let textPool = 'uzmanlık & geliştirme alanları multiplayer mods · private servers ';
+  const rowsMarkup = rows.map((item, idx) => {
+    textPool += `${item.category} ${item.name} ${item.detail} ${item.badge} `;
+    const y = startY + idx * rowH;
+    const rowDelay = (0.2 + idx * 0.22).toFixed(2);
+
+    // Right side 10-square animated indicator (progress bar or packet pulse)
+    const sqCount = 10;
+    const sqW = 11;
+    const sqGap = 4;
+    const barX = W - 266;
+    const barY = y - 10;
+    const sqMarkup = Array.from({ length: sqCount }, (_, si) => {
+      const sx = barX + si * (sqW + sqGap);
+      if (typeof item.progress === 'number') {
+        const lit = Math.max(1, Math.round((item.progress / 100) * sqCount));
+        if (si < lit) {
+          const d = (0.45 + idx * 0.18 + si * 0.06).toFixed(2);
+          const shade = theme.squares[1 + Math.min(3, Math.floor((si / Math.max(1, lit - 1)) * 3.2))];
+          return (
+            `<rect x="${sx}" y="${barY}" width="${sqW}" height="${sqW}" rx="2.5" fill="${theme.squares[0]}"/>` +
+            `<rect class="exp-sq" x="${sx}" y="${barY}" width="${sqW}" height="${sqW}" rx="2.5" fill="${shade}" style="animation-delay:${d}s"/>`
+          );
+        }
+        return `<rect x="${sx}" y="${barY}" width="${sqW}" height="${sqW}" rx="2.5" fill="${theme.squares[0]}" opacity="0.5"/>`;
+      } else {
+        // Packet-pulse wave for Private Server Emulators
+        const d = (0.3 + idx * 0.15 + si * 0.12).toFixed(2);
+        const shade = theme.squares[si % 2 === 0 ? 3 : 2];
+        return (
+          `<rect x="${sx}" y="${barY}" width="${sqW}" height="${sqW}" rx="2.5" fill="${theme.squares[0]}"/>` +
+          `<rect class="exp-pkt" x="${sx}" y="${barY}" width="${sqW}" height="${sqW}" rx="2.5" fill="${shade}" style="animation-delay:${d}s"/>`
+        );
+      }
+    }).join('');
+
+    return `
+      <g class="exp-row" style="animation-delay:${rowDelay}s">
+        ${idx > 0 ? `<line x1="40" y1="${y - 30}" x2="${W - 40}" y2="${y - 30}" stroke="${theme.border}" stroke-width="1" opacity="0.65"/>` : ''}
+        <rect x="40" y="${y - 16}" width="146" height="24" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+        <text x="113" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${theme.squares[mode === 'dark' ? 4 : 3]}">${esc(item.category)}</text>
+        <text x="206" y="${y}" font-size="15" font-weight="700" fill="${theme.text}">${esc(item.name)}</text>
+        <text x="452" y="${y}" font-size="13" fill="${theme.secondary}">${esc(item.detail)}</text>
+        ${sqMarkup}
+        <text x="${W - 40}" y="${y}" text-anchor="end" font-size="12" font-weight="700" fill="${theme.text}">${esc(item.badge)}</text>
+      </g>
+    `;
+  });
+
+  const fontCss = await embedFonts(textPool);
+  const extraCss = `
+    .exp-row { animation: expIn 13s ease-out infinite; }
+    .exp-sq { animation: expSq 13s ease-out infinite; }
+    .exp-pkt { animation: expPulse 3.2s ease-in-out infinite; }
+    @keyframes expIn {
+      0%, 3% { opacity: 0; transform: translateX(-8px); }
+      12%, 86% { opacity: 1; transform: translateX(0); }
+      94%, 100% { opacity: 0; transform: translateX(-8px); }
+    }
+    @keyframes expSq {
+      0%, 4% { opacity: 0; }
+      14%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes expPulse {
+      0%, 100% { opacity: 0.25; }
+      45% { opacity: 1; }
+    }
+  `;
+
+  const body = `
+    <rect x="40" y="32" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
+    <text x="62" y="43" font-size="15" font-weight="700" fill="${theme.text}">uzmanlık &amp; geliştirme alanları</text>
+    <text x="${W - 40}" y="43" text-anchor="end" font-size="12.5" fill="${theme.secondary}">multiplayer mods · private servers</text>
+    <line x1="40" y1="62" x2="${W - 40}" y2="62" stroke="${theme.border}" stroke-width="1"/>
+    ${rowsMarkup.join('')}
+  `;
+
+  return cardWrapper(W, H, theme, fontCss, extraCss, body);
+}
+
+// ==========================================
+// 12. ARCHIVE REPOS HEADER (1280 x 80) + 6 CARDS (630 x 154)
+// ==========================================
+async function renderReposHeader(mode, theme) {
+  const W = 1280;
+  const H = 80;
+  const textPool = 'repolar open.mp, sa-mp & modding archive';
+  const fontCss = await embedFonts(textPool);
+
+  const dots = Array.from({ length: 12 }, (_, i) => {
+    const shade = theme.squares[1 + (i % 4)];
+    const delay = (i * 0.08).toFixed(2);
+    return `<rect class="rh-sq" x="${W - 40 - (12 - i) * 16}" y="34" width="12" height="12" rx="3" fill="${shade}" style="animation-delay:${delay}s"/>`;
+  }).join('');
+
+  const extraCss = `
+    .rh-sq { animation: rhPop 11s ease-in-out infinite; }
+    @keyframes rhPop {
+      0%, 4% { opacity: 0.15; }
+      14%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0.15; }
+    }
+  `;
+
+  const body = `
+    <rect x="40" y="34" width="12" height="12" rx="3" fill="${theme.squares[3]}"/>
+    <text x="62" y="45" font-size="16" font-weight="700" fill="${theme.text}">repolar</text>
+    <text x="156" y="45" font-size="13" fill="${theme.secondary}">open.mp, sa-mp &amp; modding archive</text>
+    ${dots}
+  `;
+
+  return cardWrapper(W, H, theme, fontCss, extraCss, body);
+}
+
+async function renderArchiveRepoCard(repo, idx, mode, theme) {
+  const W = 630;
+  const H = 154;
+  const descLines = wrapLines(repo.description, 56, 2);
+  const textPool = `${repo.name} ${descLines.join(' ')} ${repo.tags.join(' ')}`;
+  const fontCss = await embedFonts(textPool);
+
+  const bar = Array.from({ length: 6 }, (_, i) => {
+    const delay = (idx * 0.12 + i * 0.07).toFixed(2);
+    const col = theme.squares[i < 4 ? 1 + (i % 4) : 0];
+    return `<rect class="ar-sq" x="${W - 30 - (6 - i) * 14}" y="26" width="10" height="10" rx="2.5" fill="${col}" style="animation-delay:${delay}s"/>`;
+  }).join('');
+
+  let tagX = 32;
+  const tagsMarkup = repo.tags.map((tag) => {
+    const pw = Math.max(58, tag.length * 8.5 + 20);
+    const out = `
+      <rect x="${tagX}" y="110" width="${pw}" height="24" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+      <text x="${tagX + pw / 2}" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="${theme.squares[mode === 'dark' ? 4 : 3]}">${esc(tag)}</text>
+    `;
+    tagX += pw + 8;
+    return out;
+  });
+
+  const extraCss = `
+    .ar-sq { animation: arSq 12s ease-out infinite; }
+    .ar-body { animation: arIn 12s ease-out infinite; }
+    @keyframes arSq {
+      0%, 4% { opacity: 0.15; }
+      14%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0.15; }
+    }
+    @keyframes arIn {
+      0%, 4% { opacity: 0; transform: translateY(5px); }
+      14%, 86% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(5px); }
+    }
+  `;
+
+  const body = `
+    ${bar}
+    <g class="ar-body" style="animation-delay:${(idx * 0.14).toFixed(2)}s">
+      <rect x="32" y="26" width="11" height="11" rx="2.5" fill="${theme.squares[3]}"/>
+      <text x="52" y="37" font-size="17" font-weight="700" fill="${theme.text}">${esc(repo.name)}</text>
+      ${descLines
+        .map(
+          (line, li) =>
+            `<text x="32" y="${68 + li * 21}" font-size="13.5" fill="${theme.secondary}">${esc(line)}</text>`
+        )
+        .join('')}
+      ${tagsMarkup.join('')}
+    </g>
+  `;
+
+  return cardWrapper(W, H, theme, fontCss, extraCss, body);
+}
+
+// ==========================================
+// 13. SIGNATURE QUOTE CARD (1280 x 176)
+// ==========================================
+async function renderQuote(mode, theme) {
+  const W = 1280;
+  const H = 176;
+  const q = config.quote;
+  const textPool = `${q.lines.join(' ')} ${q.signature} // note`;
+  const fontCss = await embedFonts(textPool);
+
+  // Decorative animated corner square accents
+  const cornerSq = [];
+  for (let i = 0; i < 6; i++) {
+    const d = (i * 0.1).toFixed(2);
+    const col = theme.squares[1 + (i % 4)];
+    cornerSq.push(
+      `<rect class="qt-sq" x="${40 + i * 15}" y="28" width="10" height="10" rx="2.5" fill="${col}" style="animation-delay:${d}s"/>`
+    );
+    cornerSq.push(
+      `<rect class="qt-sq" x="${W - 40 - (6 - i) * 15}" y="${H - 38}" width="10" height="10" rx="2.5" fill="${col}" style="animation-delay:${(0.4 + i * 0.1).toFixed(2)}s"/>`
+    );
+  }
+
+  const extraCss = `
+    .qt-sq { animation: qtSq 12s ease-in-out infinite; }
+    .qt-l1 { animation: qtIn 12s ease-out infinite; }
+    .qt-l2 { animation: qtIn 12s ease-out 0.35s infinite; }
+    .qt-sig { animation: qtIn 12s ease-out 0.65s infinite; }
+    @keyframes qtSq {
+      0%, 4% { opacity: 0.15; }
+      14%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0.15; }
+    }
+    @keyframes qtIn {
+      0%, 4% { opacity: 0; transform: translateY(6px); }
+      15%, 86% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(6px); }
+    }
+  `;
+
+  const body = `
+    ${cornerSq.join('')}
+    <text x="${W - 40}" y="38" text-anchor="end" font-size="12" fill="${theme.secondary}">// note</text>
+    <text class="qt-l1" x="${W / 2}" y="82" text-anchor="middle" font-size="15.5" font-weight="700" fill="${theme.text}">${esc(q.lines[0])}</text>
+    <text class="qt-l2" x="${W / 2}" y="112" text-anchor="middle" font-size="15" fill="${theme.secondary}">${esc(q.lines[1])}</text>
+    <text class="qt-sig" x="40" y="${H - 28}" font-size="13" font-weight="700" fill="${theme.squares[mode === 'dark' ? 4 : 3]}">${esc(q.signature)}</text>
+  `;
+
+  return cardWrapper(W, H, theme, fontCss, extraCss, body);
+}
+
+// ==========================================
 // RENDER ALL CARDS (LIGHT + DARK)
 // ==========================================
+await fs.rm(cardsDir, { recursive: true, force: true });
 await fs.mkdir(cardsDir, { recursive: true });
 
 for (const mode of ['dark', 'light']) {
@@ -1155,12 +1482,15 @@ for (const mode of ['dark', 'light']) {
     ['stats', await renderStats(mode, theme)],
     ['languages', await renderLanguages(mode, theme)],
     ['streak', await renderStreak(mode, theme)],
-    ['projects-header', await renderProjectsHeader(mode, theme)],
+    ['mem-project', await renderMemProject(mode, theme)],
+    ['expertise', await renderExpertise(mode, theme)],
+    ['repos-header', await renderReposHeader(mode, theme)],
+    ['quote', await renderQuote(mode, theme)],
     ['footer', await renderFooter(mode, theme)]
   ];
 
-  for (let i = 0; i < config.projects.length; i++) {
-    writes.push([`project-${i}`, await renderProjectCard(config.projects[i], i, mode, theme)]);
+  for (let i = 0; i < config.repos.length; i++) {
+    writes.push([`repo-${i}`, await renderProjectCard(config.repos[i], i, mode, theme)]);
   }
   for (let i = 0; i < config.links.length; i++) {
     writes.push([`link-${i}`, await renderLinkCard(config.links[i], i, mode, theme)]);
@@ -1172,17 +1502,30 @@ for (const mode of ['dark', 'light']) {
 }
 
 // ==========================================
-// GENERATE README.md (Animated Cards + Preserved Original Sections)
+// GENERATE README.md (100% Animated SVG Cards — Zero Duplicates)
 // ==========================================
 function picture(name, alt, width) {
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg"><img alt="${esc(alt)}" src="./profile/cards/${name}-dark.svg" width="${width}"></picture>`;
+}
+
+const repoPairs = [];
+for (let i = 0; i < config.repos.length; i += 2) {
+  const a = config.repos[i];
+  const b = config.repos[i + 1];
+  repoPairs.push(`<p align="center">
+  <a href="${a.url}">${picture(`repo-${i}`, `${a.name} — ${a.description}`, '49%')}</a>${
+    b
+      ? `\n  <a href="${b.url}">${picture(`repo-${i + 1}`, `${b.name} — ${b.description}`, '49%')}</a>`
+      : ''
+  }
+</p>`);
 }
 
 const readme = `<!-- Auto-generated by profile/render.mjs — edit profile/config.json to update the animated cards -->
 
 ${picture('header', `${config.headerName} — ${config.role}`, '100%')}
 
-${picture('about', 'About — git log --graph', '100%')}
+${picture('about', 'Hakkımda — git log --graph', '100%')}
 
 ${picture('stack', 'Tech stack & tools', '100%')}
 
@@ -1193,17 +1536,13 @@ ${picture('stack', 'Tech stack & tools', '100%')}
 
 ${picture('streak', 'Contribution graph & streak stats', '100%')}
 
-${picture('projects-header', 'Featured projects', '100%')}
+<a href="${config.memProject.url}">${picture('mem-project', `${config.memProject.title} (${config.memProject.statusLabel})`, '100%')}</a>
 
-<p align="center">
-  <a href="${config.projects[0].url}">${picture('project-0', `${config.projects[0].name} — ${config.projects[0].description}`, '49%')}</a>
-  <a href="${config.projects[1].url}">${picture('project-1', `${config.projects[1].name} — ${config.projects[1].description}`, '49%')}</a>
-</p>
+${picture('expertise', 'Uzmanlık & Geliştirme Alanları — Multiplayer Mods, FiveM & Private Servers', '100%')}
 
-<p align="center">
-  <a href="${config.projects[2].url}">${picture('project-2', `${config.projects[2].name} — ${config.projects[2].description}`, '49%')}</a>
-  <a href="${config.projects[3].url}">${picture('project-3', `${config.projects[3].name} — ${config.projects[3].description}`, '49%')}</a>
-</p>
+${picture('repos-header', 'Repolar — open.mp, SA-MP & modding projects', '100%')}
+
+${repoPairs.join('\n\n')}
 
 <p align="center">
   <a href="${config.links[0].url}">${picture('link-0', `${config.links[0].label}: ${config.links[0].handle}`, '23%')}</a>
@@ -1212,62 +1551,14 @@ ${picture('projects-header', 'Featured projects', '100%')}
   <a href="${config.links[3].url}">${picture('link-3', `${config.links[3].label}: ${config.links[3].handle}`, '23%')}</a>
 </p>
 
+${picture('quote', config.quote.lines.join(' '), '100%')}
+
 ${picture('footer', 'git push origin main — Everything up-to-date', '100%')}
-
----
-
-### # Hakkımda
-
-Oyun motorlarının derinliklerine inip tersine mühendislik yapmayı, oyun mekaniklerini modlamayı ve kendi sistemlerimi inşa etmeyi seviyorum.
-
-- Altyapısı elveren singleplayer oyunlarda sıfırdan veya geliştirilip bırakılmış multiplayer ağ ve senkronizasyonların mimarisini tekrardan temellerini atıyorum.
-- Wolfteam ve Point Blank gibi MMOFPS oyunlarında kendi private server emülatörlerimi geliştiriyorum.
-- Friday the 13th üzerinde kendi oyun projemi geliştiriyorum.
-- FiveM platformunda Next CnR (Cops and Robbers) sunucusu için kendi sıfırdan kurduğum altyapım üzerinden sistemleri kodluyorum - **%75 (Beta)**.
-- FiveM platformunda Pripyat-Survival:V (DayZ-Apocalypse) konsept üzerine kurulmuş sunucuyu kendim sıfırdan kurduğum altyapım üzerinden sistemleri kodluyorum - **%15 (In Work..)**.
-
----
-
-### # Proje: Mirror's Edge Multiplayer (MEM) \`[%45 Tamamlandı]\`
-
-Tek oyunculu Mirror's Edge için sıfırdan geliştirilen Multiplayer Modu. Oyuncuları aynı haritada buluşturan, kendi dedicated sunucu altyapısı ve senkronizasyon protokolü üzerine inşa ettiğim multiplayer projesi.
-
-- **Dedicated Server:** \`[OK]\`
-- **Script Engine (JS/Lua):** \`[OK]\`
-- **Launcher & Entegrasyon:** \`[OK]\`
-
----
-
-### # Uzmanlık & Geliştirme Alanları
-
-| Kategori | Oyun / Proje | Açıklama |
-| :--- | :--- | :--- |
-| **Multiplayer Mod** | **Mirror's Edge MP** | Singleplayer oyunu multiplayer oynanabilir hale getirme projesi (%45). |
-| **Multiplayer Mod** | **Dying Light - Multiplayer** | Singleplayer oyunu multiplayer oynanabilir hale getirme projesi (%12). |
-| **Private Server** | **Wolfteam** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
-| **Private Server** | **S2 Son Silah namı değer S2District 187: Sin Streets** | Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü geliştirme. |
-| **Private Server** | **Point Blank** | Ağ protokolü çözümleme, packet handling ve sunucu emülatörü projesi. |
-
----
-
-### # Repolar
-
-| Repository | Açıklama | Stack |
-| :--- | :--- | :--- |
-| 🚀 **[omp-cef](https://github.com/Col-Vargas/omp-cef)** | CEF Plugin for open.mp and SA-MP | \`C++\` \`CEF\` |
-| 🎮 **[Another-SAMP-CEF](https://github.com/Col-Vargas/Another-SAMP-CEF)** | Recreating SAMP CEF in C++ For 0.3-DL | \`C++\` |
-| 🕹️ **[CoopAndreas](https://github.com/Col-Vargas/CoopAndreas)** | Cooperative multiplayer mod for GTA:SA (in active development) | \`C++\` |
-| 🎯 **[omp-launcher](https://github.com/Col-Vargas/omp-launcher)** | open.mp launcher (currently compatible with samp client) | \`TypeScript\` \`C++\` |
-| 🚔 **[sf-cnr](https://github.com/Col-Vargas/sf-cnr)** | San Fierro Cops And Robbers Gamemode for SA-MP (includes Call Of Duty For SA-MP as a bonus gamemode) | \`Pawn\` |
-| 🌐 **[web](https://github.com/Col-Vargas/web)** | The open.mp web services monorepo. Homepage, documentation, server index, and more! All in one place. | \`TypeScript\` |
-
----
-
-** Bizde bu yollardan geçtik, ama tutunacak bir dalımız yoktu 😁 hala da öyle ve tek başıma uğraşıyorum.. Bu repoyu gören sana sesleniyorum umarım bunu okuduğun için istediğin bir bölümü kazanırsın :).
 `;
 
 await fs.writeFile(path.join(rootDir, 'README.md'), readme, 'utf8');
 
+const totalCards = (11 + config.repos.length + config.links.length) * 2;
 console.log(
-  `Rendered 32 SVG cards (16 dark + 16 light) -> profile/cards/ and updated README.md (${isSampleData ? 'Sample data' : 'Live GitHub data'}).`
+  `Rendered ${totalCards} SVG cards (${totalCards / 2} dark + ${totalCards / 2} light) -> profile/cards/ and updated README.md (${isSampleData ? 'Sample data' : 'Live GitHub data'}).`
 );

@@ -6,25 +6,21 @@
   "avatar": "profile/avatar.jpg",
   "about": [
     {
-      "message": "feat(fivem): Next CnR (%75 Beta) & Pripyat-Survival:V (%15) altyapisi",
-      "date": "today",
+      "message": "Oyun motorlarının derinliklerine inip tersine mühendislik & modlama yapıyorum",
+      "date": "bio",
       "head": true
     },
     {
-      "message": "feat(mem): Mirror's Edge Multiplayer (%45) dedicated server & JS/Lua",
-      "date": "this week"
+      "message": "Singleplayer oyunlara sıfırdan multiplayer ağ & senkronizasyon mimarisi",
+      "date": "core"
     },
     {
-      "message": "feat(re): Wolfteam, S2 Son Silah & Point Blank private server emulatorleri",
-      "date": "last month"
+      "message": "MMOFPS oyunlarında paket analizi & kendi private server emülatörlerim",
+      "date": "re"
     },
     {
-      "message": "feat(mods): Friday the 13th projesi & Dying Light Multiplayer (%12)",
-      "date": "ongoing"
-    },
-    {
-      "message": "init(core): Singleplayer oyunlara multiplayer ag & senkronizasyon mimarisi",
-      "date": "2024"
+      "message": "FiveM üzerinde sıfırdan kendi altyapımla sunucu sistemleri geliştiriyorum",
+      "date": "fivem"
     }
   ],
   "stack": [
@@ -45,22 +41,101 @@
     { "name": "Git", "icon": "git" },
     { "name": "Steam", "icon": "steam" }
   ],
-  "projects": [
+  "memProject": {
+    "title": "Mirror's Edge Multiplayer (MEM)",
+    "url": "https://github.com/Col-Vargas/mmultiplayer",
+    "progress": 45,
+    "statusLabel": "%45 Tamamlandı",
+    "description": "Tek oyunculu Mirror's Edge için sıfırdan geliştirilen Multiplayer Modu. Kendi dedicated sunucu altyapısı ve senkronizasyon protokolü.",
+    "modules": [
+      { "name": "Dedicated Server", "status": "OK", "detail": "Custom sync & netcode" },
+      { "name": "Script Engine (JS/Lua)", "status": "OK", "detail": "Embedded runtime API" },
+      { "name": "Launcher & Entegrasyon", "status": "OK", "detail": "Client inject & updater" }
+    ]
+  },
+  "expertise": [
     {
-      "name": "mmultiplayer",
-      "url": "https://github.com/Col-Vargas/mmultiplayer",
-      "description": "Mirror's Edge Multiplayer Mod (%45): Dedicated Server, JS/Lua Script Engine & Launcher.",
+      "category": "Multiplayer Mod",
+      "name": "Dying Light - MP",
+      "detail": "Singleplayer oyunu multiplayer oynanabilir hale getirme projesi",
+      "progress": 12,
+      "badge": "%12"
+    },
+    {
+      "category": "FiveM Server",
+      "name": "Next CnR",
+      "detail": "Cops & Robbers — sıfırdan kurulan kendi altyapım & sistemler",
+      "progress": 75,
+      "badge": "%75 BETA"
+    },
+    {
+      "category": "FiveM Server",
+      "name": "Pripyat-Survival:V",
+      "detail": "DayZ-Apocalypse konseptli sıfırdan kendi altyapım",
+      "progress": 15,
+      "badge": "%15 WIP"
+    },
+    {
+      "category": "Game Project",
+      "name": "Friday the 13th",
+      "detail": "Friday the 13th üzerinde kendi oyun projem",
+      "progress": null,
+      "badge": "IN DEV"
+    },
+    {
+      "category": "Private Server",
+      "name": "Wolfteam",
+      "detail": "Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü",
+      "progress": null,
+      "badge": "EMULATOR"
+    },
+    {
+      "category": "Private Server",
+      "name": "S2 Son Silah (District 187)",
+      "detail": "Paket protokolü analizi, tersine mühendislik ve sunucu emülatörü",
+      "progress": null,
+      "badge": "EMULATOR"
+    },
+    {
+      "category": "Private Server",
+      "name": "Point Blank",
+      "detail": "Ağ protokolü çözümleme, packet handling ve sunucu emülatörü projesi",
+      "progress": null,
+      "badge": "EMULATOR"
+    }
+  ],
+  "repos": [
+    {
+      "name": "omp-cef",
+      "url": "https://github.com/Col-Vargas/omp-cef",
+      "description": "CEF Plugin for open.mp and SA-MP.",
       "language": "C++",
       "languageColor": "#f34b7d",
-      "tags": ["Multiplayer", "Dedicated", "Reverse-Eng"]
+      "tags": ["C++", "CEF", "open.mp"]
+    },
+    {
+      "name": "Another-SAMP-CEF",
+      "url": "https://github.com/Col-Vargas/Another-SAMP-CEF",
+      "description": "Recreating SAMP CEF in C++ For 0.3-DL.",
+      "language": "C++",
+      "languageColor": "#f34b7d",
+      "tags": ["C++", "CEF", "SA-MP"]
     },
     {
       "name": "CoopAndreas",
       "url": "https://github.com/Col-Vargas/CoopAndreas",
-      "description": "Cooperative multiplayer mod for GTA:SA in active development.",
+      "description": "Cooperative multiplayer mod for GTA:SA (in active development).",
       "language": "C++",
       "languageColor": "#f34b7d",
-      "tags": ["GTA:SA", "Co-op", "Modding"]
+      "tags": ["C++", "GTA:SA", "Co-op"]
+    },
+    {
+      "name": "omp-launcher",
+      "url": "https://github.com/Col-Vargas/omp-launcher",
+      "description": "open.mp launcher (currently compatible with samp client).",
+      "language": "TypeScript",
+      "languageColor": "#3178c6",
+      "tags": ["TypeScript", "C++", "Launcher"]
     },
     {
       "name": "sf-cnr",
@@ -68,7 +143,15 @@
       "description": "San Fierro Cops And Robbers Gamemode for SA-MP (+ Call Of Duty bonus).",
       "language": "Pawn",
       "languageColor": "#dbb284",
-      "tags": ["SA-MP", "CnR", "Gamemode"]
+      "tags": ["Pawn", "SA-MP", "CnR"]
+    },
+    {
+      "name": "web",
+      "url": "https://github.com/Col-Vargas/web",
+      "description": "The open.mp web services monorepo. Homepage, docs, server index & more!",
+      "language": "TypeScript",
+      "languageColor": "#3178c6",
+      "tags": ["TypeScript", "open.mp", "Web"]
     },
     {
       "name": "GTA-VI-Workstation",
@@ -76,7 +159,15 @@
       "description": "Game systems, tooling and reverse engineering workstation in Rust.",
       "language": "Rust",
       "languageColor": "#dea584",
-      "tags": ["Rust", "Tooling", "Game-Dev"]
+      "tags": ["Rust", "Tooling", "Rev-Eng"]
+    },
+    {
+      "name": "SA-MP-Mobile-Revival",
+      "url": "https://github.com/Col-Vargas/SA-MP-Mobile-Revival-Releases",
+      "description": "Official APK downloads and launcher updates for SA:MP Mobile (Revival).",
+      "language": "Mobile",
+      "languageColor": "#E1141A",
+      "tags": ["SA-MP", "Mobile", "Releases"]
     }
   ],
   "links": [
@@ -105,6 +196,13 @@
       "icon": "globe"
     }
   ],
+  "quote": {
+    "lines": [
+      "Bizde bu yollardan geçtik, ama tutunacak bir dalımız yoktu — hala da öyle ve tek başıma uğraşıyorum..",
+      "Bu repoyu gören sana sesleniyorum: umarım bunu okuduğun için istediğin bir bölümü kazanırsın :)"
+    ],
+    "signature": "— Col-Vargas // solo dev log"
+  },
   "themes": {
     "light": {
       "card": "#FBF3EC",
