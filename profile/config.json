@@ -1,0 +1,124 @@
+{
+  "username": "Col-Vargas",
+  "headerName": "VARGAS",
+  "role": "Game Systems Developer & Reverse Engineer · Multiplayer Architecture",
+  "location": "Turkey · C++ / C# / Assembly / Lua / CEF",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "feat(fivem): Next CnR (%75 Beta) & Pripyat-Survival:V (%15) altyapisi",
+      "date": "today",
+      "head": true
+    },
+    {
+      "message": "feat(mem): Mirror's Edge Multiplayer (%45) dedicated server & JS/Lua",
+      "date": "this week"
+    },
+    {
+      "message": "feat(re): Wolfteam, S2 Son Silah & Point Blank private server emulatorleri",
+      "date": "last month"
+    },
+    {
+      "message": "feat(mods): Friday the 13th projesi & Dying Light Multiplayer (%12)",
+      "date": "ongoing"
+    },
+    {
+      "message": "init(core): Singleplayer oyunlara multiplayer ag & senkronizasyon mimarisi",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "C#", "icon": "sharp" },
+    { "name": ".NET 9", "icon": "dotnet" },
+    { "name": "Assembly", "icon": "assemblyscript" },
+    { "name": "Lua", "icon": "lua" },
+    { "name": "FiveM", "icon": "fivem" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Rust", "icon": "rust" },
+    { "name": "CEF", "icon": "googlechrome" },
+    { "name": "ImGui", "icon": "imgui" },
+    { "name": "ENet", "icon": "enet" },
+    { "name": "Rev-Eng", "icon": "reveng" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Steam", "icon": "steam" }
+  ],
+  "projects": [
+    {
+      "name": "mmultiplayer",
+      "url": "https://github.com/Col-Vargas/mmultiplayer",
+      "description": "Mirror's Edge Multiplayer Mod (%45): Dedicated Server, JS/Lua Script Engine & Launcher.",
+      "language": "C++",
+      "languageColor": "#f34b7d",
+      "tags": ["Multiplayer", "Dedicated", "Reverse-Eng"]
+    },
+    {
+      "name": "CoopAndreas",
+      "url": "https://github.com/Col-Vargas/CoopAndreas",
+      "description": "Cooperative multiplayer mod for GTA:SA in active development.",
+      "language": "C++",
+      "languageColor": "#f34b7d",
+      "tags": ["GTA:SA", "Co-op", "Modding"]
+    },
+    {
+      "name": "sf-cnr",
+      "url": "https://github.com/Col-Vargas/sf-cnr",
+      "description": "San Fierro Cops And Robbers Gamemode for SA-MP (+ Call Of Duty bonus).",
+      "language": "Pawn",
+      "languageColor": "#dbb284",
+      "tags": ["SA-MP", "CnR", "Gamemode"]
+    },
+    {
+      "name": "GTA-VI-Workstation",
+      "url": "https://github.com/Col-Vargas/GTA-VI-Workstation",
+      "description": "Game systems, tooling and reverse engineering workstation in Rust.",
+      "language": "Rust",
+      "languageColor": "#dea584",
+      "tags": ["Rust", "Tooling", "Game-Dev"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@Col-Vargas",
+      "url": "https://github.com/Col-Vargas",
+      "icon": "github"
+    },
+    {
+      "label": "Discord",
+      "handle": "raskoln_n",
+      "url": "https://discord.com/users/raskoln_n",
+      "icon": "discord"
+    },
+    {
+      "label": "Steam",
+      "handle": "Next CnR",
+      "url": "https://steamcommunity.com/groups/nextcnr",
+      "icon": "steam"
+    },
+    {
+      "label": "Website",
+      "handle": "gta-tr.net",
+      "url": "https://gta-tr.net",
+      "icon": "globe"
+    }
+  ],
+  "themes": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
