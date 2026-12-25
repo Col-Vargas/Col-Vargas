@@ -16,10 +16,12 @@ if (!token) {
 
 const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
 const username = config.username;
+const avatarPath = path.join(rootDir, config.avatar || 'profile/avatar.jpg');
 
 const query = `
 query($login: String!) {
   user(login: $login) {
+    avatarUrl(size: 460)
     followers { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: UPDATED_AT, direction: DESC}) {
       totalCount
@@ -175,3 +177,20 @@ const output = {
 await fs.mkdir(outDir, { recursive: true });
 await fs.writeFile(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
 console.log(`Fetched GitHub stats for ${username} -> ${path.relative(rootDir, outPath)}`);
+
+// Fetch latest GitHub avatar into the configured avatar path
+const avatarUrl = user.avatarUrl || `https://github.com/${encodeURIComponent(username)}.png?size=460`;
+try {
+  const avatarRes = await fetch(avatarUrl, {
+    headers: { 'User-Agent': 'col-vargas-profile-cards' }
+  });
+  if (!avatarRes.ok) {
+    throw new Error(`HTTP ${avatarRes.status}`);
+  }
+  const avatarBuf = Buffer.from(await avatarRes.arrayBuffer());
+  await fs.mkdir(path.dirname(avatarPath), { recursive: true });
+  await fs.writeFile(avatarPath, avatarBuf);
+  console.log(`Fetched GitHub avatar for ${username} -> ${path.relative(rootDir, avatarPath)}`);
+} catch (err) {
+  console.warn(`Warning: failed to fetch avatar from ${avatarUrl}: ${err.message}`);
+}

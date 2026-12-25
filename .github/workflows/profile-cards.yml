@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/cards README.md
+          git add profile/cards profile/avatar.jpg README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore(profile): update animated profile cards"
             git push
